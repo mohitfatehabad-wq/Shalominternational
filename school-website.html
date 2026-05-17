@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalom International & Junior College - Top Residential & Day Boarding School</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a6b;
+    --accent: #c8a84b;
+    --light: #f4f7fc;
+    --white: #ffffff;
+    --text: #333;
+    --gray: #666;
+    --red: #c0392b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; color: var(--text); }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    padding: 6px 0;
+  }
+  .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .topbar a { color: #dce8ff; text-decoration: none; margin-right: 14px; }
+  .topbar a:hover { color: var(--accent); }
+  .topbar .right { display: flex; align-items: center; gap: 14px; }
+  .topbar .cbse-link { background: var(--accent); color: #000 !important; padding: 3px 10px; border-radius: 3px; font-weight: 700; }
+
+  /* HEADER */
+  header { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.12); position: sticky; top: 0; z-index: 1000; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+  .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-icon { width: 68px; height: 68px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo-icon span { font-family: 'Playfair Display', serif; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .logo-text h1 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--primary); line-height: 1.2; }
+  .logo-text p { font-size: 11.5px; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* NAV */
+  nav { display: flex; align-items: center; }
+  nav ul { list-style: none; display: flex; gap: 2px; }
+  nav ul li { position: relative; }
+  nav ul li a {
+    display: block; padding: 14px 13px; font-size: 13.5px; font-weight: 700;
+    color: var(--primary); text-decoration: none; text-transform: uppercase;
+    letter-spacing: 0.4px; transition: all .2s;
+  }
+  nav ul li a:hover, nav ul li.active a { color: var(--accent); }
+  nav ul li:hover > ul { display: block; }
+  nav ul li ul {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--primary); min-width: 220px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15); z-index: 999; border-top: 3px solid var(--accent);
+  }
+  nav ul li ul li a { color: #dce8ff; padding: 9px 18px; font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  nav ul li ul li a:hover { color: var(--accent); background: rgba(255,255,255,0.07); }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* ADMISSION STRIP */
+  .admission-strip {
+    background: var(--accent); text-align: center; padding: 9px;
+    font-weight: 800; font-size: 14px; color: #000; letter-spacing: 0.5px;
+  }
+  .admission-strip a { color: #000; text-decoration: none; }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 500px; background: linear-gradient(135deg, var(--primary) 0%, #0d2147 60%, #1a5276 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.08;
+    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; color: #fff; max-width: 780px; padding: 0 20px; }
+  .hero-content .badge { display: inline-block; background: var(--accent); color: #000; font-size: 12px; font-weight: 800; padding: 4px 16px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 18px; text-transform: uppercase; }
+  .hero-content h2 { font-family: 'Playfair Display', serif; font-size: 46px; line-height: 1.2; margin-bottom: 18px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  .hero-content p { font-size: 16px; line-height: 1.7; opacity: 0.88; margin-bottom: 28px; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #000; padding: 13px 30px; border-radius: 4px; font-weight: 800; font-size: 14px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: all .2s; }
+  .btn-primary:hover { background: #b8922e; }
+  .btn-outline { border: 2px solid #fff; color: #fff; padding: 11px 28px; border-radius: 4px; font-weight: 700; font-size: 14px; text-decoration: none; text-transform: uppercase; transition: all .2s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+  /* ANNOUNCEMENTS */
+  .announce-bar { background: #fff; border-bottom: 1px solid #e0e0e0; display: flex; align-items: stretch; overflow: hidden; }
+  .announce-label { background: var(--red); color: #fff; font-weight: 800; font-size: 13px; padding: 10px 18px; display: flex; align-items: center; white-space: nowrap; flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+  .announce-ticker { overflow: hidden; flex: 1; display: flex; align-items: center; }
+  .announce-ticker-inner { display: flex; animation: ticker 20s linear infinite; white-space: nowrap; }
+  .announce-ticker-inner a { color: var(--primary); text-decoration: none; font-size: 13.5px; font-weight: 700; margin-right: 60px; }
+  .announce-ticker-inner a:hover { color: var(--accent); }
+  .new-badge { background: var(--red); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 2px; margin-left: 6px; animation: blink 1s step-start infinite; vertical-align: middle; }
+  @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ABOUT SECTION */
+  .section { padding: 70px 0; }
+  .section-alt { background: var(--light); }
+  .section-title { text-align: center; margin-bottom: 48px; }
+  .section-title .label { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .section-title h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--primary); }
+  .section-title .divider { width: 55px; height: 3px; background: var(--accent); margin: 14px auto 0; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .about-img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .about-img-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 4px; }
+  .about-img-grid .tall { grid-column: span 1; height: 375px; }
+  .about-text .label { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--primary); margin-bottom: 16px; }
+  .about-text p { color: var(--gray); line-height: 1.8; margin-bottom: 16px; }
+  .about-list { list-style: none; margin-bottom: 24px; }
+  .about-list li { padding: 6px 0; color: var(--gray); display: flex; gap: 10px; align-items: flex-start; }
+  .about-list li::before { content: "✦"; color: var(--accent); font-size: 10px; margin-top: 4px; flex-shrink: 0; }
+
+  /* VISION MISSION */
+  .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .vm-card { background: #fff; border-radius: 8px; padding: 36px; border-top: 4px solid var(--accent); box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .vm-card .icon { font-size: 38px; margin-bottom: 14px; }
+  .vm-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary); margin-bottom: 14px; }
+  .vm-card p { color: var(--gray); line-height: 1.8; margin-bottom: 16px; }
+  .vm-card a { color: var(--accent); font-weight: 700; text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* STATS */
+  .stats-section { background: var(--primary); padding: 60px 0; }
+  .stats-section .section-title h2, .stats-section .section-title .label { color: #dce8ff; }
+  .stats-section .section-title .divider { background: var(--accent); }
+  .stats-title-text { color: #bcd4f0; font-size: 14px; text-align: center; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .stats-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 42px; color: var(--accent); font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 12.5px; color: #bcd4f0; margin-top: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* MANAGEMENT */
+  .mgmt-card { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; background: #fff; border-radius: 10px; box-shadow: 0 6px 30px rgba(0,0,0,0.09); overflow: hidden; margin-bottom: 30px; }
+  .mgmt-card.reverse { direction: rtl; }
+  .mgmt-card.reverse > * { direction: ltr; }
+  .mgmt-img { height: 320px; object-fit: cover; width: 100%; }
+  .mgmt-content { padding: 36px 36px 36px 0; }
+  .mgmt-card.reverse .mgmt-content { padding: 36px 0 36px 36px; }
+  .mgmt-label { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .mgmt-content h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--primary); margin-bottom: 14px; }
+  .mgmt-content p { color: var(--gray); line-height: 1.8; margin-bottom: 16px; font-size: 14.5px; }
+  .mgmt-content a { color: var(--primary); border: 2px solid var(--primary); padding: 8px 22px; border-radius: 4px; font-weight: 700; font-size: 12px; text-decoration: none; text-transform: uppercase; transition: all .2s; display: inline-block; }
+  .mgmt-content a:hover { background: var(--primary); color: #fff; }
+
+  /* FACILITIES */
+  .facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .fac-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.08); transition: transform .2s, box-shadow .2s; }
+  .fac-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.13); }
+  .fac-img { width: 100%; height: 200px; object-fit: cover; }
+  .fac-body { padding: 22px; }
+  .fac-body h3 { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--primary); margin-bottom: 10px; }
+  .fac-body p { color: var(--gray); font-size: 13.5px; line-height: 1.7; margin-bottom: 14px; }
+  .fac-body a { color: var(--accent); font-weight: 700; font-size: 12px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; }
+  /* Placeholder coloured images for facilities */
+  .fac-img-placeholder { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 44px; }
+
+  /* FOOTER */
+  footer { background: #0d1e3d; color: #bcd4f0; padding: 60px 0 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-about h3 { font-family: 'Playfair Display', serif; color: #fff; font-size: 20px; margin-bottom: 14px; }
+  .footer-about p { font-size: 13px; line-height: 1.8; }
+  .footer-col h4 { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: #9bb5d6; font-size: 13px; text-decoration: none; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--accent); }
+  .footer-col ul li a::before { content: "⇒ "; font-size: 11px; }
+  .contact-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 13px; }
+  .contact-item .icon { color: var(--accent); font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+  .social-links { display: flex; gap: 10px; margin-top: 16px; }
+  .social-links a { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; text-decoration: none; transition: background .2s; }
+  .social-links a:hover { background: var(--accent); color: #000; }
+  .footer-map iframe { width: 100%; height: 160px; border: 0; border-radius: 6px; opacity: 0.85; }
+  .footer-bottom { background: rgba(0,0,0,0.3); padding: 16px 0; text-align: center; font-size: 12.5px; color: #789; }
+  .footer-bottom a { color: var(--accent); text-decoration: none; }
+
+  /* FLOATING SIDEBAR */
+  .floating-sidebar { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 2px; }
+  .float-btn { display: flex; align-items: center; gap: 8px; padding: 10px 14px; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: padding-right .2s; white-space: nowrap; border-radius: 4px 0 0 4px; }
+  .float-btn:hover { padding-right: 20px; }
+  .float-btn.call { background: var(--primary); }
+  .float-btn.whatsapp { background: #25d366; }
+  .float-btn.fb { background: #1877f2; }
+  .float-btn .f-icon { font-size: 18px; }
+
+  /* ADMISSION FLOATING BUTTON */
+  .admit-float { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 9999; }
+  .admit-float a { display: block; background: var(--red); color: #fff; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); padding: 16px 10px; font-weight: 800; font-size: 12.5px; letter-spacing: 1px; text-decoration: none; text-transform: uppercase; border-radius: 0 4px 4px 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid, .vm-grid, .footer-grid { grid-template-columns: 1fr; }
+    .facilities-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-content h2 { font-size: 32px; }
+    nav { display: none; }
+    .mgmt-card, .mgmt-card.reverse { grid-template-columns: 1fr; direction: ltr; }
+    .mgmt-img { height: 240px; }
+    .mgmt-content, .mgmt-card.reverse .mgmt-content { padding: 24px; }
+  }
+  @media (max-width: 600px) {
+    .facilities-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div>
+      <a href="mailto:info@shalom.edu.in">✉ info@shalom.edu.in</a>
+      <a href="tel:+919999999999">📞 +91-99999-99999</a>
+    </div>
+    <div class="right">
+      <a href="#">Follow us: 📘 🐦 📸</a>
+      <a href="#" class="cbse-link">CBSE Mandatory Disclosure</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon"><span>SI</span></div>
+        <div class="logo-text">
+          <h1>Shalom International & Junior College</h1>
+          <p>Residential & Day Boarding School</p>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li class="active"><a href="#">Home</a></li>
+          <li>
+            <a href="#">About Us ▾</a>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Our Vision & Mission</a></li>
+              <li><a href="#">Founder's Message</a></li>
+              <li><a href="#">Chairman's Message</a></li>
+              <li><a href="#">Director's Message</a></li>
+              <li><a href="#">Principal's Message</a></li>
+              <li><a href="#">School Affiliation</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">Admission ▾</a>
+            <ul>
+              <li><a href="#">Admission Procedure</a></li>
+              <li><a href="#">Fee Structure</a></li>
+              <li><a href="#">Apply Online</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">Academics ▾</a>
+            <ul>
+              <li><a href="#">Teaching Methodology</a></li>
+              <li><a href="#">Personality Development</a></li>
+              <li><a href="#">Cognitive Learning</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">Facilities ▾</a>
+            <ul>
+              <li><a href="#">Classrooms</a></li>
+              <li><a href="#">Laboratories</a></li>
+              <li><a href="#">Library</a></li>
+              <li><a href="#">Music Room</a></li>
+              <li><a href="#">AC Hostel</a></li>
+              <li><a href="#">Transportation</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">Downloads ▾</a>
+            <ul>
+              <li><a href="#">Downloads</a></li>
+              <li><a href="#">CBSE Circulars</a></li>
+              <li><a href="#">SLC Download</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">Gallery ▾</a>
+            <ul>
+              <li><a href="#">Photo Gallery</a></li>
+              <li><a href="#">Media Gallery</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Career</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ADMISSION STRIP -->
+<div class="admission-strip">
+  🎓 <a href="#">Admission Open for Session 2026-27 — Apply Now »</a>
+</div>
+
+<!-- ANNOUNCEMENTS TICKER -->
+<div class="announce-bar">
+  <div class="announce-label">📢 Announcements</div>
+  <div class="announce-ticker">
+    <div class="announce-ticker-inner">
+      <a href="#">Opening for Teaching and Non-Teaching Staff <span class="new-badge">NEW</span></a>
+      <a href="#">Admission Open for new session 2026-27 <span class="new-badge">NEW</span></a>
+      <a href="#">Annual Sports Day — Registration open for all students <span class="new-badge">NEW</span></a>
+      <a href="#">CBSE Board Results: School achieves 100% pass rate 🏆</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="badge">🏫 Affiliated to CBSE, New Delhi</div>
+    <h2>Shaping Tomorrow's<br>Leaders Today</h2>
+    <p>A world-class Residential & Day Boarding school offering exceptional academics, modern facilities, and holistic development in a safe, nurturing environment.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Apply for Admission</a>
+      <a href="#" class="btn-outline">Explore Our School</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-grid">
+        <div style="grid-row: span 2;">
+          <div style="background: linear-gradient(135deg,#1a3a6b,#0d2147); height:375px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:80px;">🏫</div>
+        </div>
+        <div style="background: linear-gradient(135deg,#c8a84b,#a07830); height:180px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:60px;">📚</div>
+        <div style="background: linear-gradient(135deg,#1a5276,#1a3a6b); height:180px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:60px;">🎓</div>
+      </div>
+      <div class="about-text">
+        <div class="label">Welcome to Our School</div>
+        <h2>Shalom International &amp; Junior College</h2>
+        <p>Our school is a premier institution that strongly values partnership among parents, teachers and students. This residential school is situated in a pollution-free environment that offers a unique educational, cultural and social experience by combining high-quality academics, unmatched sports, and inspiring recreational facilities.</p>
+        <ul class="about-list">
+          <li>We inculcate a positive attitude among students towards education.</li>
+          <li>We help them realize their academic, creative & physical potential.</li>
+          <li>We encourage their participation in social upliftment programmes.</li>
+          <li>Affiliated to CBSE, New Delhi — producing exceptional results year after year.</li>
+        </ul>
+        <a href="#" class="btn-primary">Read More About Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-title">
+      <div class="label">Our Purpose</div>
+      <h2>Vision & Mission</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <div class="icon">🔭</div>
+        <h3>Our Vision</h3>
+        <p>To be a world-class educational institution of international repute, providing a modern and dynamic education consistent with the emerging global opportunities and growing obligations to the society.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="vm-card">
+        <div class="icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To develop every student into a balanced individual with leadership qualities, capable of responding to the demands of the modern era with commitment to personal growth and community development.</p>
+        <a href="#">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="label" style="color:#c8a84b;">Our Proud Achievements</div>
+      <h2 style="color:#fff;">School at a Glance</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3K+</div>
+        <div class="stat-label">Happy Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Qualified Faculty</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">25+</div>
+        <div class="stat-label">Transport Buses</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">300+</div>
+        <div class="stat-label">Boarding Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">22+</div>
+        <div class="stat-label">Acres Campus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANAGEMENT MESSAGES -->
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <div class="label">Leadership</div>
+      <h2>What Our Management Says</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="mgmt-card">
+      <div style="background: linear-gradient(135deg,#1a3a6b,#0d2147); display:flex; align-items:center; justify-content:center; height:320px; font-size:80px;">👨‍💼</div>
+      <div class="mgmt-content">
+        <div class="mgmt-label">Leadership Message</div>
+        <h3>From the Founder's Desk</h3>
+        <p>Within the School of Education, our dedicated faculty and staff strive to provide a creative and supportive environment that utilizes a variety of educational experiences for all students. The School has adopted the mission to provide exemplary instruction, relevant research and effective service through collaboration with schools, businesses, community organizations and the public at large.</p>
+        <a href="#">Read More</a>
+      </div>
+    </div>
+
+    <div class="mgmt-card reverse">
+      <div style="background: linear-gradient(135deg,#c8a84b,#a07830); display:flex; align-items:center; justify-content:center; height:320px; font-size:80px;">👩‍💼</div>
+      <div class="mgmt-content">
+        <div class="mgmt-label">Leadership Message</div>
+        <h3>From the Chairman's Desk</h3>
+        <p>Dear Parents, We are honoured to bring the most awaited residential school with a difference. The 21st century is the century of globalization. In this age of rapid technological advancement, the world is unifying into a single unit. Indian students have tremendous talent, merit and potential for growth. We at our school provide an excellent opportunity and environment by acting as a catalyst to develop their potential.</p>
+        <a href="#">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-title">
+      <div class="label">Our Infrastructure</div>
+      <h2>Facilities We Offer</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="facilities-grid">
+      <div class="fac-card">
+        <div class="fac-img-placeholder" style="background: linear-gradient(135deg,#1a3a6b22,#1a3a6b44);">💻</div>
+        <div class="fac-body">
+          <h3>Digital Classrooms</h3>
+          <p>Classrooms equipped with the latest technology used in education across the globe to enable students to have a better grasp of the curriculum.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img-placeholder" style="background: linear-gradient(135deg,#c8a84b22,#c8a84b44);">🖥️</div>
+        <div class="fac-body">
+          <h3>Computer Laboratory</h3>
+          <p>To keep pace with the present computer age and prepare students technologically for the 21st century, we have a state-of-the-art computer lab.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img-placeholder" style="background: linear-gradient(135deg,#1a527622,#1a527644);">🔬</div>
+        <div class="fac-body">
+          <h3>Modern Laboratories</h3>
+          <p>Spacious laboratories with all modern facilities to encourage our young scientists to Observe, Experiment, Predict and Arrive at logical conclusions.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img-placeholder" style="background: linear-gradient(135deg,#27ae6022,#27ae6044);">⚽</div>
+        <div class="fac-body">
+          <h3>Sports Facilities</h3>
+          <p>Sports and games curriculum is an integral part of education. Games are a regular feature of school activity and are compulsory for all students.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img-placeholder" style="background: linear-gradient(135deg,#8e44ad22,#8e44ad44);">🏨</div>
+        <div class="fac-body">
+          <h3>AC Hostel Facilities</h3>
+          <p>Dedicated wardens ensure discipline. Air-conditioned and fully furnished hostel rooms provide a homely atmosphere for boarding students.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="fac-card">
+        <div class="fac-img-placeholder" style="background: linear-gradient(135deg,#e67e2222,#e67e2244);">🚌</div>
+        <div class="fac-body">
+          <h3>Transport Facilities</h3>
+          <p>The school provides its own buses for faculty members and students coming from far. Buses are well-designed and safe for every student.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3>Shalom International &amp; Junior College</h3>
+        <p>A premier residential and day boarding school committed to providing world-class education, holistic development, and a safe, nurturing environment for every student.</p>
+        <div class="social-links">
+          <a href="#">📘</a>
+          <a href="#">🐦</a>
+          <a href="#">📸</a>
+          <a href="#">▶</a>
+          <a href="#">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="#">Admission Procedure</a></li>
+          <li><a href="#">Fee Structure</a></li>
+          <li><a href="#">Download Prospectus</a></li>
+          <li><a href="#">Photo Gallery</a></li>
+          <li><a href="#">SLC Download</a></li>
+          <li><a href="#">CBSE Disclosure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="contact-item"><span class="icon">📍</span><span>Your School Address, City, State — PIN</span></div>
+        <div class="contact-item"><span class="icon">📞</span><span>+91-99999-99999<br>+91-99999-99999</span></div>
+        <div class="contact-item"><span class="icon">✉</span><span>info@shalom.edu.in</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Location Map</h4>
+        <div style="background: rgba(255,255,255,0.05); border-radius: 6px; height: 160px; display: flex; align-items: center; justify-content: center; color: #789; font-size: 13px; border: 1px solid rgba(255,255,255,0.1);">
+          📍 Replace with Google Maps embed
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      © 2025 Shalom International &amp; Junior College. All Rights Reserved. | Designed by Your Agency
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING SIDEBAR -->
+<div class="floating-sidebar">
+  <a href="tel:+919999999999" class="float-btn call"><span class="f-icon">📞</span> Call Us</a>
+  <a href="https://wa.me/919999999999" class="float-btn whatsapp"><span class="f-icon">💬</span> WhatsApp</a>
+  <a href="https://facebook.com" class="float-btn fb"><span class="f-icon">📘</span> Facebook</a>
+</div>
+
+<!-- ADMISSION FLOATING -->
+<div class="admit-float">
+  <a href="#">Admission 2026-27</a>
+</div>
+
+</body>
+</html>
